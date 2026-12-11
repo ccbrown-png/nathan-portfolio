@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750">
+  <rect width="1200" height="750" fill="#e7e9eb"/>
+  <g fill="none" stroke="#b5bbc0" stroke-width="2">
+    <path d="M140 160h920M140 600h920M220 130v500M980 130v500"/>
+    <path d="M330 520V280h540v240M330 360h540"/>
+    <path d="M600 120v160l-150 170M600 280l150 170"/>
+    <circle cx="450" cy="450" r="32"/><circle cx="750" cy="450" r="32"/>
+  </g>
+  <text x="600" y="690" text-anchor="middle" fill="#737b82" font-family="monospace" font-size="20" letter-spacing="4">PLACEHOLDER / WORK CELL</text>
+</svg>

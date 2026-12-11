@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750">
+  <rect width="1200" height="750" fill="#e7e9eb"/>
+  <g fill="none" stroke="#b5bbc0" stroke-width="2">
+    <path d="M150 145h900M150 605h900"/>
+    <path d="M300 530h600M370 530V360h460v170"/>
+    <path d="M600 150v210M500 360h200M430 430h340"/>
+    <circle cx="600" cy="460" r="95"/>
+    <path d="M505 460h190M600 365v190"/>
+  </g>
+  <text x="600" y="690" text-anchor="middle" fill="#737b82" font-family="monospace" font-size="20" letter-spacing="4">PLACEHOLDER / PROTOTYPE TEST</text>
+</svg>

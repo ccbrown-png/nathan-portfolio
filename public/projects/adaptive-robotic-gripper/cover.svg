@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <rect width="1600" height="1000" fill="#e7e9eb"/>
+  <g fill="none" stroke="#b5bbc0" stroke-width="3">
+    <path d="M170 500h1260M800 120v760"/>
+    <circle cx="800" cy="500" r="290"/>
+    <path d="M590 285l210 215-210 215M1010 285L800 500l210 215"/>
+    <path d="M600 250h400M600 750h400"/>
+  </g>
+  <g fill="#cbd0d4">
+    <rect x="735" y="130" width="130" height="140"/>
+    <rect x="735" y="730" width="130" height="140"/>
+    <rect x="390" y="435" width="180" height="130"/>
+    <rect x="1030" y="435" width="180" height="130"/>
+  </g>
+  <text x="800" y="935" text-anchor="middle" fill="#737b82" font-family="monospace" font-size="24" letter-spacing="5">PLACEHOLDER / GRIPPER CONCEPT</text>
+</svg>

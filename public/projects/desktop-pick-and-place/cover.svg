@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <rect width="1600" height="1000" fill="#e7e9eb"/>
+  <g fill="none" stroke="#b5bbc0" stroke-width="3">
+    <path d="M200 760h1200M330 760V300h940v460"/>
+    <path d="M480 690V370h640v320M800 220v150M660 220h280"/>
+    <path d="M800 370l-235 220M800 370l235 220"/>
+    <path d="M565 590v100M1035 590v100"/>
+    <circle cx="800" cy="370" r="70"/>
+  </g>
+  <g fill="#cbd0d4">
+    <rect x="735" y="170" width="130" height="65"/>
+    <rect x="460" y="690" width="680" height="40"/>
+    <circle cx="565" cy="590" r="40"/><circle cx="1035" cy="590" r="40"/>
+  </g>
+  <text x="800" y="925" text-anchor="middle" fill="#737b82" font-family="monospace" font-size="24" letter-spacing="5">PLACEHOLDER / PICK-AND-PLACE</text>
+</svg>
