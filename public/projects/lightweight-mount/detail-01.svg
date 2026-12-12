@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750">
-  <rect width="1200" height="750" fill="#e7e9eb"/>
-  <g fill="none" stroke="#b5bbc0" stroke-width="2">
-    <path d="M160 180h880M160 570h880M260 150v460M940 150v460"/>
-    <path d="M360 510V270h480v240M360 330h480M430 270l170-120 170 120"/>
-    <circle cx="420" cy="460" r="26"/><circle cx="780" cy="460" r="26"/>
-  </g>
-  <text x="600" y="680" text-anchor="middle" fill="#737b82" font-family="monospace" font-size="20" letter-spacing="4">PLACEHOLDER / CAD ASSEMBLY</text>
-</svg>

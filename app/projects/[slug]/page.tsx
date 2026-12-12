@@ -3,10 +3,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ReactMarkdown from "react-markdown";
+import { HeroVideo } from "@/components/hero-video";
+import { ProjectGallery } from "@/components/project-gallery";
+import { getProjectMedia } from "@/content/project-media";
 import site from "@/content/site";
 import { getProject, getProjectNeighbors, getProjectSlugs, projectSections } from "@/lib/projects";
 
 type Props = { params: Promise<{ slug: string }> };
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return getProjectSlugs().map((slug) => ({ slug }));
@@ -19,102 +24,142 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return {
     title: project.title,
-    description: project.summary,
+    description: project.oneLiner,
     openGraph: {
       title: `${project.title} | ${site.name}`,
-      description: project.summary,
-      images: [project.cover],
+      description: project.oneLiner,
+      images: [project.heroImage],
     },
   };
 }
+
+const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent";
 
 export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) notFound();
 
+  const media = getProjectMedia(slug);
   const { previous, next } = getProjectNeighbors(slug);
+  const hero = media?.hero ?? { alt: project.title, width: 1600, height: 900 };
+  const portrait = hero.height > hero.width;
+  const heroMediaClass = portrait
+    ? "mx-auto block h-[min(80vh,720px)] w-auto max-w-full"
+    : "block h-auto w-full";
 
   return (
-    <article>
-      <header className="technical-grid border-b border-line">
-        <div className="mx-auto max-w-7xl px-6 pb-10 pt-12 lg:px-10 lg:pb-14">
-          <Link href="/#projects" className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
-            ← All projects
-          </Link>
-          <div className="mt-12 max-w-4xl">
-            <p className="font-mono text-[10px] uppercase tracking-[0.15em] text-accent">{project.date} / Project brief</p>
-            <h1 className="mt-4 text-4xl font-semibold tracking-[-0.05em] sm:text-6xl">{project.title}</h1>
-            <p className="mt-5 max-w-2xl text-lg leading-8 text-muted">{project.summary}</p>
-            <ul aria-label="Project tags" className="mt-6 flex flex-wrap gap-2">
-              {project.tags.map((tag) => <li key={tag} className="border border-line bg-paper/80 px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.08em] text-muted">{tag}</li>)}
-            </ul>
-          </div>
-        </div>
+    <article className="mx-auto max-w-5xl px-5 pb-20 pt-8 sm:px-8 sm:pt-12">
+      <Link href="/" className={`font-mono text-[11px] uppercase tracking-[0.14em] text-muted hover:text-accent ${focusRing}`}>
+        ← Back to home
+      </Link>
+
+      {/* 1. Hero */}
+      <div className={`mt-6 overflow-hidden rounded-2xl border border-line ${portrait ? "bg-[#1d1d1d]" : "bg-[#eceff1]"}`}>
+        {project.heroVideo ? (
+          <HeroVideo
+            src={project.heroVideo}
+            poster={project.heroImage}
+            label={hero.alt}
+            width={hero.width}
+            height={hero.height}
+            className={heroMediaClass}
+          />
+        ) : (
+          <Image
+            src={project.heroImage}
+            alt={hero.alt}
+            width={hero.width}
+            height={hero.height}
+            priority
+            sizes="(max-width: 1024px) 100vw, 1024px"
+            className={heroMediaClass}
+          />
+        )}
+      </div>
+
+      {/* 2. Title, context, lead */}
+      <header className="mt-10 max-w-[65ch] sm:mt-14">
+        <h1 className="text-3xl font-semibold leading-tight tracking-[-0.04em] text-ink sm:text-5xl">{project.title}</h1>
+        <p className="mt-4 text-sm leading-6 text-muted">{project.context}</p>
+        <p className="mt-6 text-xl leading-relaxed text-ink sm:text-2xl sm:leading-relaxed">{project.oneLiner}</p>
+
+        {/* 3. Tags */}
+        <ul aria-label="Skills and tools" className="mt-8 flex flex-wrap gap-2">
+          {project.tags.map((tag) => (
+            <li key={tag} className="rounded-full border border-line bg-[#f7f8f8] px-3 py-1 text-xs font-medium text-muted">
+              {tag}
+            </li>
+          ))}
+        </ul>
       </header>
 
-      <div className="mx-auto max-w-7xl px-6 py-10 lg:px-10 lg:py-14">
-        <figure className="relative aspect-[16/8] overflow-hidden border border-line bg-[#eceff1]">
-          <Image src={project.cover} alt={`${project.title} cover image`} fill priority sizes="(max-width: 1200px) 100vw, 1200px" className="object-cover" />
-        </figure>
-
-        <div className="mx-auto mt-12 max-w-3xl">
-          {projectSections.map((heading, index) => (
-            <section key={heading} className="grid gap-3 border-t border-line py-8 sm:grid-cols-[150px_1fr] sm:gap-8">
-              <p className="font-mono text-[10px] uppercase tracking-[0.13em] text-accent">0{index + 1} / {heading}</p>
-              <div className="prose-engineering">
-                <h2>{heading}</h2>
-                <ReactMarkdown>{project.sections[heading]}</ReactMarkdown>
-              </div>
-            </section>
-          ))}
-        </div>
-
-        <ProjectGallery slug={project.slug} title={project.title} cover={project.cover} />
-
-        <nav aria-label="Project navigation" className="mt-12 grid border-y border-line sm:grid-cols-2">
-          <div className="py-6 sm:pr-8">
-            {previous && (
-              <Link href={`/projects/${previous.slug}`} className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
-                <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">← Previous project</span>
-                <span className="mt-2 block text-lg font-semibold group-hover:text-accent">{previous.title}</span>
-              </Link>
-            )}
-          </div>
-          <div className="border-t border-line py-6 sm:border-l sm:border-t-0 sm:pl-8 sm:text-right">
-            {next && (
-              <Link href={`/projects/${next.slug}`} className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
-                <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">Next project →</span>
-                <span className="mt-2 block text-lg font-semibold group-hover:text-accent">{next.title}</span>
-              </Link>
-            )}
-          </div>
-        </nav>
-      </div>
-    </article>
-  );
-}
-
-function ProjectGallery({ slug, title, cover }: { slug: string; title: string; cover: string }) {
-  const gallery = [cover.replace("cover.svg", "detail-01.svg"), cover.replace("cover.svg", "detail-02.svg")];
-
-  return (
-    <section aria-labelledby="gallery-heading" className="mt-14 border-t border-line pt-8">
-      <div className="mb-6 flex items-end justify-between">
-        <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.13em] text-accent">Visual record</p>
-          <h2 id="gallery-heading" className="mt-2 text-2xl font-semibold tracking-[-0.04em]">Project gallery</h2>
-        </div>
-        <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">02 images</span>
-      </div>
-      <div className="grid gap-4 sm:grid-cols-2">
-        {gallery.map((image, index) => (
-          <figure key={image} className="relative aspect-[1.6] overflow-hidden border border-line bg-[#eceff1]">
-            <Image src={image} alt={`${title} gallery placeholder ${index + 1}`} fill sizes="(max-width: 640px) 100vw, 50vw" className="object-cover" />
-          </figure>
+      {/* 4. Sections */}
+      <div className="mt-14 max-w-[65ch] space-y-12 sm:mt-16 sm:space-y-14">
+        {projectSections.map((heading) => (
+          <section key={heading} className="case-study">
+            <h2>{heading}</h2>
+            <ReactMarkdown>{project.sections[heading]}</ReactMarkdown>
+          </section>
         ))}
       </div>
-      <p className="sr-only">Gallery images are editable placeholders stored in public/projects/{slug}.</p>
-    </section>
+
+      {/* 5. Gallery */}
+      {media && media.gallery.length > 0 && (
+        <section aria-labelledby="gallery-heading" className="mt-16 border-t border-line pt-10 sm:mt-20">
+          <h2 id="gallery-heading" className="mb-8 text-2xl font-semibold tracking-[-0.03em]">Gallery</h2>
+          <ProjectGallery base={`/projects/${slug}`} entries={media.gallery} />
+        </section>
+      )}
+
+      {/* 6. Links */}
+      {project.links.length > 0 && (
+        <section aria-labelledby="links-heading" className="mt-14">
+          <h2 id="links-heading" className="sr-only">Links</h2>
+          <ul className="flex flex-wrap gap-3">
+            {project.links.map((link) => (
+              <li key={link.url}>
+                <a
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`inline-flex items-center gap-2 rounded-full border border-ink px-4 py-2 text-sm font-medium transition-colors hover:border-accent hover:text-accent ${focusRing}`}
+                >
+                  {link.label} <span aria-hidden="true">↗</span>
+                  <span className="sr-only">(opens in a new tab)</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {/* 7. Prev / next / home */}
+      <nav aria-label="Project navigation" className="mt-16 border-t border-line pt-8">
+        <div className="grid gap-6 sm:grid-cols-2">
+          <div>
+            {previous && (
+              <Link href={`/projects/${previous.slug}`} className={`group block ${focusRing}`}>
+                <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">← Previous project</span>
+                <span className="mt-2 block text-lg font-semibold leading-snug group-hover:text-accent">{previous.title}</span>
+              </Link>
+            )}
+          </div>
+          <div className="sm:text-right">
+            {next && (
+              <Link href={`/projects/${next.slug}`} className={`group block ${focusRing}`}>
+                <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">Next project →</span>
+                <span className="mt-2 block text-lg font-semibold leading-snug group-hover:text-accent">{next.title}</span>
+              </Link>
+            )}
+          </div>
+        </div>
+        <div className="mt-10 text-center">
+          <Link href="/" className={`font-mono text-[11px] uppercase tracking-[0.14em] text-muted hover:text-accent ${focusRing}`}>
+            Back to home
+          </Link>
+        </div>
+      </nav>
+    </article>
   );
 }

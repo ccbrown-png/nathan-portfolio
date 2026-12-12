@@ -22,7 +22,7 @@ export const CONFIG = {
   upperArm: 330,
   forearm: 330,
   wrist: 70,
-  // Projects are not listed here: they come from the featured projects in /content/projects
+  // Projects are not listed here: they come from /content/projects
   // (in `order`), passed in via the `projects` prop.
 };
 /* ====================================================== */

@@ -12,23 +12,31 @@ const sections = [
 ] as const;
 
 export type ProjectSection = (typeof sections)[number];
+export type ProjectLink = { label: string; url: string };
 
 export type Project = {
   title: string;
   slug: string;
-  summary: string;
-  date: string;
-  tags: string[];
-  cover: string;
-  featured: boolean;
   order: number;
-  body: string;
+  oneLiner: string;
+  tags: string[];
+  context: string;
+  /** Public paths, already resolved to /projects/<slug>/<file>. */
+  heroVideo?: string;
+  heroImage: string;
+  links: ProjectLink[];
   sections: Record<ProjectSection, string>;
 };
+
+const mediaPath = (slug: string, file: string) => `/projects/${slug}/${file}`;
+
+// A link is only shown once it has a real URL (not the unfilled placeholder).
+const isLiveLink = (link: ProjectLink) => /^https?:\/\//.test(link.url) && !link.url.includes("PASTE_");
 
 function parseProject(fileName: string): Project {
   const filePath = path.join(projectsDirectory, fileName);
   const { data, content } = matter(fs.readFileSync(filePath, "utf8"));
+  const slug = String(data.slug);
   const projectSections = Object.fromEntries(
     sections.map((heading) => {
       const match = content.match(
@@ -38,16 +46,20 @@ function parseProject(fileName: string): Project {
     }),
   ) as Record<ProjectSection, string>;
 
+  const links: ProjectLink[] = Array.isArray(data.links)
+    ? data.links.map((l: { label?: unknown; url?: unknown }) => ({ label: String(l.label ?? ""), url: String(l.url ?? "") }))
+    : [];
+
   return {
     title: String(data.title),
-    slug: String(data.slug),
-    summary: String(data.summary),
-    date: String(data.date),
-    tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
-    cover: String(data.cover),
-    featured: Boolean(data.featured),
+    slug,
     order: Number(data.order),
-    body: content,
+    oneLiner: String(data.oneLiner ?? ""),
+    tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
+    context: String(data.context ?? ""),
+    heroVideo: data.heroVideo ? mediaPath(slug, String(data.heroVideo)) : undefined,
+    heroImage: mediaPath(slug, String(data.heroImage)),
+    links: links.filter(isLiveLink),
     sections: projectSections,
   };
 }
@@ -62,10 +74,6 @@ export function getProjects(): Project[] {
 
 export function getProject(slug: string): Project | undefined {
   return getProjects().find((project) => project.slug === slug);
-}
-
-export function getFeaturedProjects(): Project[] {
-  return getProjects().filter((project) => project.featured);
 }
 
 export function getProjectSlugs(): string[] {

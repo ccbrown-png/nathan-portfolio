@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750">
-  <rect width="1200" height="750" fill="#e7e9eb"/>
-  <g fill="none" stroke="#b5bbc0" stroke-width="2">
-    <path d="M120 140h960M120 610h960M180 110v530M1020 110v530"/>
-    <path d="M350 515V260l115-75 115 75v255M620 515V260l115-75 115 75v255"/>
-    <path d="M300 545h600M300 565h600"/>
-  </g>
-  <text x="600" y="690" text-anchor="middle" fill="#737b82" font-family="monospace" font-size="20" letter-spacing="4">PLACEHOLDER / DESIGN STUDY</text>
-</svg>

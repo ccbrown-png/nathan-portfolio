@@ -2,10 +2,10 @@ import Link from "next/link";
 import ClawHero from "@/components/ClawHero";
 import { ProjectCard } from "@/components/project-card";
 import site from "@/content/site";
-import { getFeaturedProjects } from "@/lib/projects";
+import { getProjects } from "@/lib/projects";
 
 export default function HomePage() {
-  const projects = getFeaturedProjects();
+  const projects = getProjects();
 
   return (
     <>
@@ -20,7 +20,7 @@ export default function HomePage() {
             <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.16em] text-accent">Selected work / 01 to 03</p>
             <h2 className="text-3xl font-semibold tracking-[-0.045em] sm:text-4xl">Featured projects</h2>
           </div>
-          <p className="max-w-sm text-sm leading-6 text-muted">A selection of mechanical design, robotics, and hands-on engineering work.</p>
+          <p className="max-w-sm text-sm leading-6 text-muted">Case studies in soft robot sensing, rover arm control and mechatronics.</p>
         </div>
         <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {projects.map((project, index) => (
