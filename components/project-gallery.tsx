@@ -4,8 +4,6 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 import type { GalleryEntry, MediaImage, MediaItem } from "@/content/project-media";
 
-const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent";
-
 export function ProjectGallery({ base, entries }: { base: string; entries: GalleryEntry[] }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState<MediaImage | null>(null);
@@ -24,7 +22,7 @@ export function ProjectGallery({ base, entries }: { base: string; entries: Galle
       return (
         <figure className={wide ? "mx-auto w-full max-w-2xl" : ""}>
           <video
-            className="h-auto w-full rounded-xl border border-line bg-[#eceff1]"
+            className="h-auto w-full bg-surface"
             src={src}
             poster={`${base}/${item.poster}`}
             width={item.width}
@@ -36,7 +34,7 @@ export function ProjectGallery({ base, entries }: { base: string; entries: Galle
             preload="metadata"
             aria-label={item.label}
           />
-          <figcaption className="mt-3 text-sm leading-6 text-muted">{item.caption}</figcaption>
+          <figcaption className="mt-2 font-display text-sm leading-5 text-muted">{item.caption}</figcaption>
         </figure>
       );
     }
@@ -45,7 +43,7 @@ export function ProjectGallery({ base, entries }: { base: string; entries: Galle
         <button
           type="button"
           onClick={() => show(item)}
-          className={`group block w-full cursor-zoom-in overflow-hidden rounded-xl border border-line bg-white ${focusRing}`}
+          className="block w-full cursor-zoom-in bg-surface outline-offset-3 ring-signal transition-shadow duration-100 hover:ring-4"
           aria-label={`Open larger image: ${item.caption}`}
         >
           <Image
@@ -54,17 +52,17 @@ export function ProjectGallery({ base, entries }: { base: string; entries: Galle
             width={item.width}
             height={item.height}
             sizes={wide ? "(max-width: 1024px) 100vw, 1024px" : "(max-width: 640px) 100vw, 512px"}
-            className="h-auto w-full transition-transform duration-300 group-hover:scale-[1.015] motion-reduce:transform-none"
+            className="h-auto w-full"
           />
         </button>
-        <figcaption className="mt-3 text-sm leading-6 text-muted">{item.caption}</figcaption>
+        <figcaption className="mt-2 font-display text-sm leading-5 text-muted">{item.caption}</figcaption>
       </figure>
     );
   };
 
   return (
     <>
-      <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2">
+      <div className="grid gap-x-6 gap-y-8 sm:grid-cols-2">
         {entries.map((entry, index) => {
           if (entry.type === "pair") {
             return (
@@ -91,7 +89,7 @@ export function ProjectGallery({ base, entries }: { base: string; entries: Galle
           if (event.target === event.currentTarget) close();
         }}
         aria-label={open ? open.caption : "Image viewer"}
-        className="m-auto max-h-[92vh] w-[min(96vw,1600px)] max-w-none overflow-visible bg-transparent p-0 backdrop:bg-black/85"
+        className="m-auto max-h-[94vh] w-[min(96vw,1600px)] max-w-none overflow-visible bg-transparent p-0 backdrop:bg-night/95"
       >
         {open && (
           <figure>
@@ -100,7 +98,7 @@ export function ProjectGallery({ base, entries }: { base: string; entries: Galle
                 type="button"
                 onClick={close}
                 autoFocus
-                className="rounded-full bg-white px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.1em] text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="bg-signal px-3 py-1.5 font-display text-sm font-medium text-ink focus-visible:outline-signal"
               >
                 Close
               </button>
@@ -111,9 +109,9 @@ export function ProjectGallery({ base, entries }: { base: string; entries: Galle
               width={open.width}
               height={open.height}
               sizes="96vw"
-              className="mx-auto h-auto max-h-[78vh] w-auto rounded-lg bg-white object-contain"
+              className="mx-auto h-auto max-h-[78vh] w-auto bg-paper object-contain"
             />
-            <figcaption className="mt-3 text-center text-sm text-white/85">{open.caption}</figcaption>
+            <figcaption className="mt-3 font-display text-sm text-night-ink">{open.caption}</figcaption>
           </figure>
         )}
       </dialog>

@@ -1,35 +1,20 @@
-# Nathan Engineering Portfolio
+# Nathan's engineering portfolio
 
-A Next.js App Router portfolio for a mechanical engineering student. Project content is stored in Markdown, and site-wide details live in one TypeScript file.
+Next.js (App Router) site with three case studies. Deployed on Vercel.
 
-## Add a project
+## Where things live
 
-1. Create a Markdown file in `content/projects`, for example `my-project.md`.
-2. Add frontmatter with the fields below. Keep `slug` unique and match it to the image folder.
+- `content/projects/*.md`: one case study per file. Frontmatter fields: `title`, `slug`, `order`, `oneLiner`, `tags`, `context`, `heroVideo` (optional), `heroImage`, `links`. The body has five `##` sections: The Problem, My Role, What I Did, Results, What I'd Do Differently.
+- `content/project-media.ts`: alt text, captions and pixel sizes for each project's hero and gallery.
+- `public/projects/<slug>/`: the media files. Images are WebP or PNG at most 1600px wide; videos are H.264 MP4 with no audio.
+- `content/site.ts`: name, school, graduation, contact links. Leave a field empty and the site hides whatever depends on it.
+- `components/ClawHero.tsx`: the conveyor animation on the home page. Boxes cycle through the projects in `order`.
+- `app/globals.css`: color, font and radius tokens.
 
-   ```yaml
-   ---
-   title: "Project title"
-   slug: "project-slug"
-   summary: "A concise one-line project summary."
-   date: "2026"
-   tags:
-     - Robotics
-     - CAD
-   cover: "/projects/project-slug/cover.svg"
-   featured: true
-   order: 4
-   ---
-   ```
+## Still needed from Nathan
 
-3. Add the five required Markdown sections in this order: `The Problem`, `My Role`, `What I Did`, `Results`, and `What I'd Do Differently`.
-4. Put the cover and gallery images in `public/projects/project-slug/`. The gallery currently expects `detail-01.svg` and `detail-02.svg` alongside `cover.svg`.
-5. To update the home page featured grid, set `featured` to `true`. The `order` number controls project ordering.
+See the `TODO(content)` comments in `content/site.ts`, `app/about/page.tsx` and `components/site-footer.tsx`: full name, email, LinkedIn, resume PDF and a short bio. The Mars rover slides link goes in `content/projects/mars-rover-arm-control.md`.
 
-## Update site details
+## Commands
 
-Edit `content/site.ts` to update the name, headline, introduction, email, LinkedIn, resume path, location, and site description. Replace `public/resume.pdf` with the current resume PDF.
-
-## Run locally
-
-Install dependencies with `npm install`, then start the development server with `npm run dev`. Build for production with `npm run build`.
+`npm run dev` to work locally, `npm run build` to check a production build, `vercel --prod` to deploy.

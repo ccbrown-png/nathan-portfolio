@@ -13,7 +13,7 @@ export const CONFIG = {
   speed: 133, // belt speed, px per second
   cycle: 9, // seconds between boxes (one pick per cycle)
   hoverSlowdown: 0.2, // scene runs at this speed while a box is hovered / focused / tapped
-  colors: { bg: "#1d1d1d", ink: "#e8e8e8", line: "#1d1d1d", tape: "#8a8a8a", label: "#ffd24a", stripe: "#4a4a4a" },
+  colors: { bg: "#1e1c19", ink: "#ebe6dc", line: "#1e1c19", tape: "#8c8576", label: "#ffd24a", stripe: "#4a463f" }, // warm charcoal, matches the site palette
   lowerBelt: { x: 0, y: 750, w: 1920, h: 95 }, // boxes travel left
   upperBelt: { x: 917, y: 490, w: 1003, h: 55 }, // boxes travel right
   pickX: 770, // left edge of box where the arm grabs it

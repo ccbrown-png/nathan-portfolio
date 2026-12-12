@@ -28,6 +28,8 @@ export type GalleryEntry = MediaItem | { type: "pair"; items: [MediaImage, Media
 
 export type ProjectMedia = {
   hero: { alt: string; width: number; height: number };
+  /** Alt text for heroImage when it is shown on its own (home page list, video poster). */
+  imageAlt: string;
   gallery: GalleryEntry[];
 };
 
@@ -38,6 +40,7 @@ const media: Record<string, ProjectMedia> = {
       width: 960,
       height: 540,
     },
+    imageAlt: "One link of the soft robot arm in the lab, with string potentiometers mounted along its sides.",
     gallery: [
       {
         type: "video",
@@ -56,6 +59,7 @@ const media: Record<string, ProjectMedia> = {
       width: 1600,
       height: 624,
     },
+    imageAlt: "URDF model of the BYU Mars Rover arm rendered in MeshCat over a blue grid.",
     gallery: [
       {
         type: "image",
@@ -94,6 +98,7 @@ const media: Record<string, ProjectMedia> = {
       width: 608,
       height: 1080,
     },
+    imageAlt: "The line-following robot from above: wooden two-level chassis, blue battery, wiring and the black 3D-printed ball funnel.",
     gallery: [
       {
         type: "image",
