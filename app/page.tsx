@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ClawHero from "@/components/ClawHero";
 import { ProjectCard } from "@/components/project-card";
 import site from "@/content/site";
 import { getFeaturedProjects } from "@/lib/projects";
@@ -39,6 +40,7 @@ export default function HomePage() {
             <p>Los Angeles, CA</p>
           </div>
         </div>
+        <ClawHero projects={projects.map((project) => ({ title: project.title, url: `/projects/${project.slug}` }))} />
       </section>
 
       <section id="projects" className="mx-auto max-w-7xl px-6 py-20 sm:py-24 lg:px-10">
