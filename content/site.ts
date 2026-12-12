@@ -1,21 +1,29 @@
-// Site-wide facts. Only put things here that Nathan has confirmed.
+// Site-wide facts and contact details. Only put things here that Nathan has confirmed.
 
-// TODO(content): Nathan's full name (last name) for the title, footer and share image.
-// TODO(content): Nathan's real email address. The footer shows an Email link once this is set.
-// TODO(content): Nathan's LinkedIn profile URL. The footer shows a LinkedIn link once this is set.
-// TODO(content): Nathan's current resume as /public/resume.pdf. The header shows a Resume link once `resume` is set to "/resume.pdf".
+// TODO(content): replace NATHAN_EMAIL_HERE with Nathan's real email address.
+// TODO(content): replace NATHAN_LINKEDIN_HERE with Nathan's full LinkedIn profile URL (https://www.linkedin.com/in/...).
+// TODO(content): add Nathan's current resume as /public/resume.pdf. The Resume links already point there.
 
 const site = {
-  name: "Nathan",
-  school: "BYU",
-  degree: "B.S. Mechanical Engineering",
-  graduation: "May 2027",
-  seeking: "entry-level mechanical or robotics engineering roles in Los Angeles",
-  email: "",
-  linkedin: "",
-  resume: "",
+  name: "Nathan Albretsen",
+  email: "NATHAN_EMAIL_HERE",
+  linkedin: "NATHAN_LINKEDIN_HERE",
+  resume: "/resume.pdf",
+  headline: "I build robots, and the sensors and controls that run them.",
+  intro: [
+    "I'm a mechanical engineering student at BYU, graduating in May 2027.",
+    "My work covers soft robot shape sensing at the BYU RAD Lab, adaptive control for the BYU Mars Rover arm, and a mechatronics robot built from scratch.",
+  ],
+  seeking: "Looking for robotics roles starting summer 2027.",
   description:
-    "Nathan is a mechanical engineering student at BYU, graduating May 2027. Case studies: onboard shape sensing for a soft robot arm, adaptive control for the BYU Mars Rover arm, and an autonomous line-following robot.",
+    "I build robots, and the sensors and controls that run them. Nathan Albretsen is a BYU mechanical engineering student graduating May 2027: soft robot shape sensing, Mars Rover arm control and a mechatronics robot built from scratch.",
 };
+
+/** Main navigation, shared by the header and footer. */
+export const navLinks = [
+  { href: "/#work", label: "Work" },
+  { href: site.resume, label: "Resume" },
+  { href: "/#contact", label: "Contact" },
+];
 
 export default site;

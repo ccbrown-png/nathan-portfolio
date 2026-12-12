@@ -51,18 +51,12 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <article>
-      {/* Title block sits on the dark band so the hero reads as one first screen. */}
-      <header className="bg-night text-night-ink">
-        <div className="mx-auto max-w-6xl px-5 pb-8 pt-6 sm:px-8 sm:pt-8">
-          <Link href="/#work" className="font-display text-sm text-night-muted hover:text-signal focus-visible:outline-signal">
-            ← All case studies
+      {/* Hero media on the dark band, then title and lead on paper. */}
+      <div className="bg-night text-night-ink">
+        <div className="mx-auto max-w-6xl px-5 pb-6 pt-5 sm:px-8">
+          <Link href="/#work" className="font-display text-night-ink underline decoration-signal decoration-2 underline-offset-4 hover:text-signal focus-visible:outline-signal">
+            <span aria-hidden="true">← </span>Back to all work
           </Link>
-          <div className="mt-8 grid gap-6 lg:grid-cols-12">
-            <h1 className="font-display text-[clamp(1.9rem,4.2vw,3.25rem)] font-semibold leading-[1.06] [font-stretch:108%] lg:col-span-8">
-              {project.title}
-            </h1>
-            <p className="font-mono text-[0.8rem] leading-5 text-night-muted lg:col-span-4 lg:self-end">{project.context}</p>
-          </div>
         </div>
         <div className="mx-auto max-w-6xl sm:px-8">
           <div className={portrait ? "" : "bg-surface"}>
@@ -88,17 +82,15 @@ export default async function ProjectPage({ params }: Props) {
             )}
           </div>
         </div>
-      </header>
+      </div>
 
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        {/* Lead and tags, offset to the text column */}
-        <div className="grid gap-6 border-b border-line py-10 lg:grid-cols-12 lg:py-14">
+        <header className="grid gap-6 border-b border-line py-10 lg:grid-cols-12 lg:py-14">
+          <h1 className="font-display text-[clamp(1.9rem,4.2vw,3.25rem)] font-semibold leading-[1.06] [font-stretch:108%] lg:col-span-10">
+            {project.title}
+          </h1>
           <p className="font-display text-xl leading-snug sm:text-[1.6rem] lg:col-span-8 lg:col-start-4">{project.oneLiner}</p>
-          <p className="font-mono text-[0.75rem] leading-5 text-muted lg:col-span-8 lg:col-start-4">
-            <span className="sr-only">Skills and tools: </span>
-            {project.tags.join(" / ")}
-          </p>
-        </div>
+        </header>
 
         {projectSections.map((heading) => {
           const isResults = heading === "Results";
@@ -131,7 +123,10 @@ export default async function ProjectPage({ params }: Props) {
         )}
 
         {project.links.length > 0 && (
-          <section aria-label="Links" className="border-t border-line py-8">
+          <section aria-labelledby="links-heading" className="border-t border-line py-8">
+            <h2 id="links-heading" className="mb-4 font-display text-xl font-semibold [font-stretch:105%]">
+              Links
+            </h2>
             <ul className="flex flex-wrap gap-3">
               {project.links.map((link) => (
                 <li key={link.url}>
@@ -151,31 +146,26 @@ export default async function ProjectPage({ params }: Props) {
         )}
       </div>
 
-      <nav aria-label="More case studies" className="mt-6 bg-surface">
-        <div className="mx-auto grid max-w-6xl gap-6 px-5 py-10 sm:grid-cols-2 sm:px-8">
+      <nav aria-label="More projects" className="mt-6 bg-surface">
+        <div className="mx-auto grid max-w-6xl gap-6 px-5 py-10 font-display sm:grid-cols-2 sm:px-8">
           <div>
             {previous && (
-              <Link href={`/projects/${previous.slug}`} className="group block">
-                <span className="font-display text-sm text-muted">← Previous</span>
-                <span className="mt-1 block font-display text-lg font-semibold leading-snug group-hover:underline group-hover:decoration-signal group-hover:decoration-[3px] group-hover:underline-offset-4">
-                  {previous.title}
-                </span>
+              <Link href={`/projects/${previous.slug}`} className="text-link text-lg font-semibold leading-snug">
+                <span aria-hidden="true">← </span>Previous: {previous.title}
               </Link>
             )}
           </div>
           <div className="sm:text-right">
             {next && (
-              <Link href={`/projects/${next.slug}`} className="group block">
-                <span className="font-display text-sm text-muted">Next →</span>
-                <span className="mt-1 block font-display text-lg font-semibold leading-snug group-hover:underline group-hover:decoration-signal group-hover:decoration-[3px] group-hover:underline-offset-4">
-                  {next.title}
-                </span>
+              <Link href={`/projects/${next.slug}`} className="text-link text-lg font-semibold leading-snug">
+                Next: {next.title}
+                <span aria-hidden="true"> →</span>
               </Link>
             )}
           </div>
-          <p className="font-display text-sm sm:col-span-2">
-            <Link href="/" className="text-link">
-              Back to home
+          <p className="sm:col-span-2">
+            <Link href="/#work" className="text-link">
+              Back to all work
             </Link>
           </p>
         </div>

@@ -3,8 +3,6 @@ title: "Autonomous Line-Following, Ball-Handling Robot"
 slug: "mechatronics-ball-robot"
 order: 3
 oneLiner: "Built a two-level, stepper-driven robot from scratch with three teammates: chassis, drivetrain, power and wiring, and a state-machine controller that follows a line and delivers a ball."
-tags: ["Stepper Motors", "Embedded C", "State Machine", "Sensor Integration", "Power Regulation", "Laser-Cut Chassis", "3D Printing"]
-context: "BYU mechatronics course project, team of four"
 heroVideo: "mechatronics.mp4"
 heroImage: "robot-overhead.jpg"
 links: []
@@ -14,7 +12,7 @@ links: []
 The course challenge was to drive an autonomous robot through four tasks: follow a line, pick up and place a ping-pong ball, navigate a walled canyon with no line using distance sensors, and aim a laser at a target, standing in for pointing an antenna at a satellite. The professor banned AI for the programming, so our team designed and debugged all of it ourselves, and the full run had a one-minute limit.
 
 ## My Role
-I was one of four teammates. I built most of the physical robot and its drive system: the laser-cut chassis design, wheels and casters, the two stepper motors and most of the wiring. I also wrote the code that sends motor commands to the wheels and set up the finite state machine.
+This was a BYU mechatronics course project, and I was one of four teammates. I built most of the physical robot and its drive system: the laser-cut chassis design, wheels and casters, the two stepper motors and most of the wiring. I also wrote the code that sends motor commands to the wheels and set up the finite state machine.
 
 ## What I Did
 - Designed a two-level chassis with wiring and hardware on the lower deck for a clean build, and the laser on top.

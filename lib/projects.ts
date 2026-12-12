@@ -19,8 +19,6 @@ export type Project = {
   slug: string;
   order: number;
   oneLiner: string;
-  tags: string[];
-  context: string;
   /** Public paths, already resolved to /projects/<slug>/<file>. */
   heroVideo?: string;
   heroImage: string;
@@ -55,8 +53,6 @@ function parseProject(fileName: string): Project {
     slug,
     order: Number(data.order),
     oneLiner: String(data.oneLiner ?? ""),
-    tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
-    context: String(data.context ?? ""),
     heroVideo: data.heroVideo ? mediaPath(slug, String(data.heroVideo)) : undefined,
     heroImage: mediaPath(slug, String(data.heroImage)),
     links: links.filter(isLiveLink),

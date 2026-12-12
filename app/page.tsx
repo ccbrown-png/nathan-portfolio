@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import ClawHero from "@/components/ClawHero";
+import RobotArmBanner from "@/components/robot-arm-banner";
 import { getProjectMedia } from "@/content/project-media";
 import site from "@/content/site";
 import { getProjects } from "@/lib/projects";
@@ -13,69 +13,93 @@ export default function HomePage() {
 
   return (
     <>
-      <section className="bg-night text-night-ink" aria-labelledby="intro">
-        <div className="mx-auto grid max-w-6xl gap-8 px-5 pb-10 pt-10 sm:px-8 lg:grid-cols-12 lg:pt-14">
-          <h1 id="intro" className="font-display text-[clamp(1.9rem,4.4vw,3.4rem)] font-semibold leading-[1.06] [font-stretch:108%] lg:col-span-8">
-            I&apos;m Nathan. I study mechanical engineering at {site.school} and build robot hardware, plus the code that drives it.
-          </h1>
-          <dl className="grid content-end gap-3 font-display text-sm lg:col-span-4">
-            <div className="border-t border-night-ink/25 pt-2">
-              <dt className="text-night-muted">Graduating</dt>
-              <dd>{site.graduation}</dd>
-            </div>
-            <div className="border-t border-night-ink/25 pt-2">
-              <dt className="text-night-muted">Looking for</dt>
-              <dd className="first-letter:uppercase">{site.seeking}</dd>
-            </div>
-          </dl>
-        </div>
-
-        <ClawHero projects={projects.map((project) => ({ title: project.title, url: `/projects/${project.slug}` }))} />
-
-        <p className="mx-auto max-w-6xl px-5 py-4 font-display text-sm text-night-muted sm:px-8">
-          Each box on the belt is one case study. Point at a box to read its name, click to open it, or{" "}
-          <a href="#work" className="text-night-ink underline decoration-signal decoration-2 underline-offset-4 hover:text-signal focus-visible:outline-signal">
-            go straight to the list
+      {/* Hero: text first, everything visible without scrolling. */}
+      <section aria-labelledby="hero-heading" className="mx-auto max-w-6xl px-5 pb-14 pt-12 sm:px-8 sm:pb-20 sm:pt-20">
+        <h1
+          id="hero-heading"
+          className="max-w-[18ch] font-display text-[clamp(2.25rem,6vw,4.5rem)] font-semibold leading-[1.02] [font-stretch:108%]"
+        >
+          {site.headline}
+        </h1>
+        <p className="mt-6 max-w-[56ch] text-lg leading-relaxed sm:text-xl">{site.intro.join(" ")}</p>
+        <div className="mt-8 flex flex-wrap gap-3 font-display font-medium">
+          <a
+            href="#work"
+            className="border-2 border-ink bg-ink px-5 py-2.5 text-paper transition-colors duration-100 hover:bg-signal hover:text-ink"
+          >
+            See my work
           </a>
-          .
-        </p>
+          {/* TODO(content): /resume.pdf does not exist yet. Add the file to /public. */}
+          <a href={site.resume} className="border-2 border-ink px-5 py-2.5 transition-colors duration-100 hover:bg-signal">
+            Resume
+          </a>
+        </div>
       </section>
 
-      <section id="work" aria-labelledby="work-heading" className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
-        <h2 id="work-heading" className="font-display text-3xl font-semibold [font-stretch:108%] sm:text-4xl">
-          Case studies
-        </h2>
-        <ol className="mt-8 border-t-2 border-ink">
-          {projects.map((project, index) => {
-            const media = getProjectMedia(project.slug);
-            const lead = index === 0;
-            return (
-              <li key={project.slug} className="grid gap-5 border-b border-line py-8 md:grid-cols-12 md:gap-8 md:py-10">
-                <div className={`bg-surface ${lead ? "md:col-span-7" : "md:col-span-5"}`}>
-                  <Image
-                    src={project.heroImage}
-                    alt={media?.imageAlt ?? ""}
-                    width={1200}
-                    height={lead ? 675 : 900}
-                    sizes={lead ? "(max-width: 768px) 100vw, 640px" : "(max-width: 768px) 100vw, 460px"}
-                    className={`h-auto w-full object-cover ${lead ? "aspect-video" : "aspect-[4/3]"}`}
-                  />
-                </div>
-                <div className={lead ? "md:col-span-5" : "md:col-span-7 lg:col-span-6"}>
-                  <p className="font-mono text-[0.8rem] leading-5 text-muted">{project.context}</p>
-                  <h3 className="mt-3 font-display text-2xl font-semibold leading-tight [font-stretch:105%]">
-                    <Link href={`/projects/${project.slug}`} className="text-link">
-                      {project.title}
-                    </Link>
-                  </h3>
-                  <p className="mt-4 text-lg leading-relaxed">{project.oneLiner}</p>
-                  <p className="mt-4 font-mono text-[0.75rem] leading-5 text-muted">{project.tags.join(" / ")}</p>
-                </div>
-              </li>
-            );
-          })}
-        </ol>
+      <section id="work" aria-labelledby="work-heading" className="border-t-2 border-ink">
+        <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
+          <h2 id="work-heading" className="font-display text-3xl font-semibold [font-stretch:108%] sm:text-4xl">
+            My work
+          </h2>
+          <p className="mt-3 text-lg">Three projects. Click any one for the full story.</p>
+
+          <ol className="mt-10 grid gap-10 lg:grid-cols-3 lg:gap-8">
+            {projects.map((project) => {
+              const media = getProjectMedia(project.slug);
+              return (
+                <li key={project.slug}>
+                  <Link
+                    href={`/projects/${project.slug}`}
+                    className="group grid h-full gap-5 md:grid-cols-12 md:gap-8 lg:flex lg:flex-col lg:gap-5"
+                  >
+                    <div className="relative aspect-[4/3] overflow-hidden bg-surface md:col-span-5">
+                      <Image
+                        src={project.heroImage}
+                        alt={media?.imageAlt ?? ""}
+                        fill
+                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 40vw, 360px"
+                        className="object-cover"
+                      />
+                    </div>
+                    <div className="flex flex-col md:col-span-7 lg:flex-1">
+                      <h3 className="font-display text-xl font-semibold leading-snug [font-stretch:105%] decoration-signal decoration-[3px] underline-offset-4 group-hover:underline">
+                        {project.title}
+                      </h3>
+                      <p className="mt-3 leading-relaxed">{project.oneLiner}</p>
+                      <span className="mt-4 self-start border-b-[3px] border-signal font-display font-medium transition-colors duration-100 group-hover:bg-signal lg:mt-auto lg:pt-1">
+                        Read the case study <span aria-hidden="true">→</span>
+                      </span>
+                    </div>
+                  </Link>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
       </section>
+
+      <section id="contact" aria-labelledby="contact-heading" className="bg-surface">
+        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+          <h2 id="contact-heading" className="font-display text-2xl font-semibold leading-snug [font-stretch:105%]">
+            {site.seeking}
+          </h2>
+          {/* TODO(content): email and LinkedIn are placeholders until filled in content/site.ts. */}
+          <ul className="flex gap-6 font-display text-lg font-medium">
+            <li>
+              <a href={`mailto:${site.email}`} className="text-link">
+                Email
+              </a>
+            </li>
+            <li>
+              <a href={site.linkedin} className="text-link" target="_blank" rel="noopener noreferrer">
+                LinkedIn<span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <RobotArmBanner />
     </>
   );
 }

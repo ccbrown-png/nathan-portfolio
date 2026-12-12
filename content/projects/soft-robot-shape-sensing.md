@@ -3,8 +3,6 @@ title: "Onboard Shape Sensing for a Soft Robot Arm"
 slug: "soft-robot-shape-sensing"
 order: 1
 oneLiner: "Replaced lab-only motion capture with string-potentiometer sensing, including the custom PCB, mounts and ROS data path, so a soft robot can know its own shape anywhere."
-tags: ["Custom PCB", "ROS", "Raspberry Pi", "RS-485", "Sensor Integration", "Soft Robotics", "3D Printing"]
-context: "BYU RAD Lab, undergraduate research, 2025 to present"
 heroVideo: "flexing.mp4"
 heroImage: "flexing-poster.jpg"
 links: []
@@ -14,7 +12,7 @@ links: []
 Soft robot arms flex and comply, which makes them safe and capable, but it also means nobody knows exactly where the arm is. Our lab tracks arm shape with motion capture. That works in the lab and nowhere else. A soft arm that is useful in the real world has to sense its own shape onboard.
 
 ## My Role
-I am one of three undergraduates on the sensing team at the BYU RAD Lab, and I have worked on it for about a year and a half. I own the hardware and electronics: the sensor board, the mounts, the wiring and the validation setup. A graduate student developed the kinematic estimation method. I built the system that feeds it.
+I have done undergraduate research at the BYU RAD Lab since 2025, as one of three undergraduates on the sensing team, and I have worked on it for about a year and a half. I own the hardware and electronics: the sensor board, the mounts, the wiring and the validation setup. A graduate student developed the kinematic estimation method. I built the system that feeds it.
 
 ## What I Did
 - Designed, soldered and assembled a custom PCB that reads the string potentiometers through a 16-bit ADC.

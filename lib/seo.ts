@@ -19,7 +19,7 @@ export function pageMetadata({
   path: string;
   image?: { url: string; alt: string };
 }): Metadata {
-  const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | Mechanical engineering portfolio`;
+  const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | Robotics Portfolio`;
   const images = [image ?? defaultImage];
   return {
     title: title ?? { absolute: fullTitle },

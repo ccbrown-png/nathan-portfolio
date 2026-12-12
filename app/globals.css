@@ -20,7 +20,6 @@
 
   --font-display: var(--font-archivo), "Arial Narrow", sans-serif;
   --font-serif: var(--font-source-serif), Georgia, serif;
-  --font-mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
 
   --radius-*: initial;
 
@@ -29,6 +28,17 @@
 
 :root {
   color-scheme: light;
+}
+
+/* Anchor jumps (#work, #contact) land below the sticky header. */
+html {
+  scroll-padding-top: 4.5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {

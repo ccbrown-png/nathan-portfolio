@@ -3,8 +3,6 @@ title: "Adaptive Control and Torque Analysis for the BYU Mars Rover Arm"
 slug: "mars-rover-arm-control"
 order: 2
 oneLiner: "Found that the rover arm's shoulder motors were underspecced, got a replacement ordered, and built the simulation and adaptive controller meant to fix the arm's backlash and friction."
-tags: ["Adaptive Control", "RBFNN", "URDF", "Pinocchio", "Optuna", "Torque Analysis", "ROS", "Simulation"]
-context: "BYU Mars Rover Team, University Rover Challenge, with ME 537 partner Spencer Smith"
 heroImage: "rover-urdf.png"
 links: [{label: "Rover presentation (Google Slides)", url: "PASTE_PUBLIC_SLIDES_LINK_HERE"}]
 ---
@@ -13,7 +11,7 @@ links: [{label: "Rover presentation (Google Slides)", url: "PASTE_PUBLIC_SLIDES_
 The BYU Mars Rover Team competes in the University Rover Challenge. The 6-DOF SCARA-style arm has to flip switches, plug in connectors, press buttons, pick up a key and open a toolbox. Its current controller is a kinematic velocity controller, and it fights backlash, friction and low-torque motors. On slopes the shoulder joint struggles most.
 
 ## My Role
-I work on the arm subsystem. I did the torque analysis and motor selection, built the dynamic model of the arm, and with project partner Spencer Smith built the adaptive controller. Spencer wrote the first draft of the simulation scripts. I extended them into a more integrated, ROS-ready setup, tuned the controller, and I now lead integration onto the real arm.
+I work on the arm subsystem for the BYU Mars Rover Team, which competes in the University Rover Challenge. I did the torque analysis and motor selection, built the dynamic model of the arm, and with Spencer Smith, my ME 537 project partner, built the adaptive controller. Spencer wrote the first draft of the simulation scripts. I extended them into a more integrated, ROS-ready setup, tuned the controller, and I now lead integration onto the real arm.
 
 ## What I Did
 - Ran a static torque analysis (Jacobian based) across different slopes. The shoulder joint needed at least about 20 N·m and the existing motors supplied about 15 N·m, roughly 25% short. I contacted a sales rep and a replacement Maxon 40 mm motor is on order.

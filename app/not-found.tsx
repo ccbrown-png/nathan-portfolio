@@ -9,7 +9,7 @@ export default function NotFound() {
       <p className="mt-4 text-lg">
         That page does not exist.{" "}
         <Link href="/#work" className="text-link font-display">
-          See the case studies
+          See my work
         </Link>{" "}
         instead.
       </p>
